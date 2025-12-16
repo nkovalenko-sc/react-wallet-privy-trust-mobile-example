@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>React + Vite</title>
+    <script>
+      window.walletConnectData = {};
+      window.walletConnectData.onClose = () => {
+        console.log('finished');
+      };
+      // window.walletConnectData.walletType = 'Trust Wallet';
+      window.walletConnectData.getNonce = async (address) => {
+        const nonce = '12345';
+        console.log('Generating nonce');
+        return `Login nonce: ${nonce}`;
+      };
+      window.walletConnectData.verifySignature = async (address, signature) => {
+        // verifying signature
+        console.log('verifying signature', address, signature);
+      };
+      setTimeout(async () => {
+        await window.walletConnectData.login();
+      }, 5000);
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
